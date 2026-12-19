@@ -2,13 +2,13 @@
   "file": "cl-562.html",
   "requested_url": "https://www.ctc.ca.gov/credentials/leaflets/cl-562/",
   "final_url": "https://www.ctc.ca.gov/credentials/leaflets/cl-562/",
-  "retrieved": "2026-08-07",
+  "retrieved": "2026-12-19",
   "http_status": 200,
-  "bytes": 92744,
-  "sha256": "e363620f58777f76ab9b0d092852de70f90676ebc0013304c7774c27c5785e56",
+  "bytes": 96451,
+  "sha256": "332b3759fc250c00bed587739b5c80402db061d69a50141cabca934032e96d88",
   "publisher": "California Commission on Teacher Credentialing",
   "index_title": "Teacher Librarian Services Credential",
   "page_title": "Teacher Librarian Services Credential",
-  "access": "Public web page, retrieved with a single unauthenticated GET by `python scripts/fetch_sources.py leaflets cl-562`. https://www.ctc.ca.gov/robots.txt disallows only /wp-admin/; this path is permitted. No bot protection was encountered and none was circumvented.",
+  "access": "Public web page, retrieved 2026-12-19 with a single unauthenticated GET and a generic User-Agent, with requests spaced eleven seconds apart. https://www.ctc.ca.gov/robots.txt disallows /wp-admin/ and /wp-content/uploads/sites/363/wpforms/ and asks for a ten-second crawl delay; this path is permitted. No bot protection was encountered and none was circumvented.",
   "purpose": "Attached. The Commission's leaflet for this document, as served. Read for the prose the Authorization Sort Table does not carry: description, requirements, and renewal terms. Retrieved only because a published title identifies it with an authorization this project models."
 }
