@@ -20,7 +20,7 @@ Read the notice below first: this is a demonstration, not a Commission publicati
 > could look like. **Nothing here has been published to the Credential Registry**, in
 > production or in a sandbox, and the CTIDs in this repository are not Registry-assigned.
 
-**Status:** Beta. Version `0.1.0`, first signed tag not yet cut. 133 authorizations are
+**Status:** Beta. Version `0.1.0`, first signed tag not yet cut. 134 authorizations are
 modeled, tested, and published as JSON-LD; 22 of them are linked to one of the 19 vendored
 credential leaflets, 18 carry a description read from one, and 18 carry requirements or
 renewal terms. This is one worked example, not a complete representation of California
@@ -49,20 +49,20 @@ of California educator credentials yet. This repository is one worked example of
 representation could look like if it existed, built only from what the Commission already
 publishes.
 
-From the Commission's Authorization Sort Table, retrieved 2026-08-07, and nineteen of its
-credential leaflets, retrieved 2026-08-07 and 2026-08-19:
+From the Commission's Authorization Sort Table, retrieved 2026-12-19, and nineteen of its
+credential leaflets, retrieved 2026-12-19:
 
 | | |
 |---|---|
-| Rows published in the sort table | 553 |
-| Authorizations in those rows | 136 |
-| Modeled as `ceterms:License` | 133 |
+| Rows published in the sort table | 554 |
+| Authorizations in those rows | 137 |
+| Modeled as `ceterms:License` | 134 |
 | Excluded, each with a recorded reason | 3 |
 | Subject alignments emitted | 1,014 |
 | Of those, supplied by following a published cross-reference | 538 |
 | Distinct subject codes across those alignments | 323 |
 | Subject pages published, one per code plus an index and the not-subject-coded page | 325 |
-| Authorizations carrying `ceterms:description` | 53 |
+| Authorizations carrying `ceterms:description` | 55 |
 | Authorizations carrying requirements or renewal terms | 18 |
 | `ceterms:ConditionProfile` nodes emitted | 57 |
 | Authorizations linked to a CTC leaflet | 22 |
@@ -136,7 +136,7 @@ it reports an ERROR finding. It checks a different rule family from this project
 validator (CTID grammar, identifier kinds, reference targets, class pairings, each finding
 citing the published rule it came from), so neither tool subsumes the other, and the
 interesting outcome is a disagreement rather than a pass. Today it reports `0 findings` on
-all 134 entities, and the report is committed at
+all 135 entities, and the report is committed at
 [`site/ctdl-validate.json`](site/ctdl-validate.json): `scripts/validate_evidence.py` runs the
 tool as a separate process against `site/credentials.jsonld` and writes its `--format json`
 output verbatim, and `tests/test_ctdl_validate_evidence.py` re-runs it on every test run and
@@ -162,7 +162,7 @@ subject-coded, not a gap), or nothing at all.
 
 Eight rows in the third case carry a Commission note pointing at another credential's rows in
 the same table. All eight references were followed, code by code, against the vendored
-artifact, which is what took the modeled count from 125 to 133 and added 538 subject
+artifact, which is what took the modeled count from 126 to 134 and added 538 subject
 alignments. Exactly which rows supplied which subjects is recorded in
 [PROVENANCE.md](PROVENANCE.md) and printed on the browsable page beside each resolved
 credential. A reference this project could not follow would stay excluded with a reason
@@ -173,7 +173,7 @@ nothing at all. No authorization is excluded for want of a name.
 
 ## Leaflets
 
-Only 22 of the 133 authorizations have a Commission leaflet attached, and that is the point.
+Only 22 of the 134 authorizations have a Commission leaflet attached, and that is the point.
 A leaflet is attached on an equality with a string the Commission published, and on nothing
 else. Three rules: an exact title match, a title match with one trailing parenthesized
 qualifier removed, and a document code the leaflet's own title names in parentheses that is
@@ -224,7 +224,7 @@ uv run chalkline authorizes --code R1E --document TC1 --subject BSS
 
 ### Asking whether a credential authorizes a subject
 
-The 1,014 subject alignments exist to answer one question, and it took a 553-row table or
+The 1,014 subject alignments exist to answer one question, and it took a 554-row table or
 a hand read of the JSON-LD to answer it. `authorizes` answers it for one authorization and
 one subject, from the published graph, with the rows that support the answer:
 
@@ -258,7 +258,7 @@ question, each named separately in the output:
 | `unknown_subject` | no such subject is published anywhere in the source |
 | `ambiguous` | the code appears on more than one row; narrow it |
 
-66 of the 133 modeled authorizations publish none, and this is not a denial: the
+67 of the 134 modeled authorizations publish none, and this is not a denial: the
 Commission codes subjects for some authorizations and not others, and reading that
 silence as "no" would turn the shape of the table into a claim about assignment law.
 
@@ -435,7 +435,7 @@ result says so instead of being left out.
 | CI/CD | Applies | `.github/workflows/ci.yml` runs `make verify` byte for byte with the local target, plus separate audit, secret-scan, and SAST jobs; `pages.yml` republishes only when the committed `site/` still matches what the code produces. Every workflow declares a top-level least-privilege `permissions:` block. |
 | Release & Versioning | Applies: no tag has been cut, so nothing has been released and the version in `pyproject.toml` has never been published anywhere. | [CHANGELOG.md](CHANGELOG.md) is kept current under an `[Unreleased]` heading, and [CITATION.cff](CITATION.cff) deliberately carries no `date-released` until a release exists. None of that is transcribed: `tests/test_release_claims.py` reads `git tag --list` and fails if the declared version is neither tagged nor disclosed here as untagged, if any other file restates a different version, or if `date-released` appears without a tag. |
 | Observability | Applies: the build is the observable surface. `chalkline check` fails when the committed `site/` is not byte for byte what the current code produces from the current sources, so drift between sources, code, and published output surfaces at gate time. There is no hosted runtime and no telemetry. The published pages run Google Analytics 4 (owner decision 2026-09-17), and nothing else observes a reader: see "Analytics on the published pages" below. | `Makefile` (`make check`), `.github/workflows/pages.yml`, `tests/test_performance.py`, which refuses every script but the GA4 loader, matched by its whole text, and `tests/test_analytics.py`, which executes that loader. |
-| Performance | Applies. The published output is static files served from GitHub Pages, with no client-side data fetch, and `tests/test_performance.py` holds the pages to that. Self-containment is asserted: no script, stylesheet, font, image or frame is fetched to render, the inline stylesheet makes no `@import` or `url()` call, and the one script the page runs is the inline GA4 loader, which appends Google's gtag.js asynchronously on the production host after the page is already there. The one other `<script>` is the dataset descriptor, an `application/ld+json` data block that HTML never evaluates, admitted by `type` and only without a `src`. The weight budget is a formula, 21,900 bytes of fixed overhead plus 2,200 per modeled authorization, so markup growth fails the gate and the Commission publishing more credentials does not. Today the page spends 18,942 and 1,868, and `test_the_documented_weight_is_the_weight_the_page_spends` binds both figures and both budgets to the rendered page so neither can drift. The subject pages carry the same formula in their own shape: a subject page's budget is 7,500 bytes of fixed overhead plus 900 per authorization it lists, and the two table pages get 7,500 plus 140 per row. Both are held against the heaviest page rather than the average, so one long page cannot hide behind 322 short ones. Today the heaviest subject page spends 5,493 and 742. They run no script at all. **Deliberately not budgeted:** `credentials.jsonld` and `coverage.json` are downloads a reader chooses, not page-load cost, and capping them would cap how much of the Commission's table this project may model. | `tests/test_performance.py`, [`site/`](site/) |
+| Performance | Applies. The published output is static files served from GitHub Pages, with no client-side data fetch, and `tests/test_performance.py` holds the pages to that. Self-containment is asserted: no script, stylesheet, font, image or frame is fetched to render, the inline stylesheet makes no `@import` or `url()` call, and the one script the page runs is the inline GA4 loader, which appends Google's gtag.js asynchronously on the production host after the page is already there. The one other `<script>` is the dataset descriptor, an `application/ld+json` data block that HTML never evaluates, admitted by `type` and only without a `src`. The weight budget is a formula, 21,900 bytes of fixed overhead plus 2,200 per modeled authorization, so markup growth fails the gate and the Commission publishing more credentials does not. Today the page spends 18,942 and 1,855, and `test_the_documented_weight_is_the_weight_the_page_spends` binds both figures and both budgets to the rendered page so neither can drift. The subject pages carry the same formula in their own shape: a subject page's budget is 7,500 bytes of fixed overhead plus 900 per authorization it lists, and the two table pages get 7,500 plus 140 per row. Both are held against the heaviest page rather than the average, so one long page cannot hide behind 322 short ones. Today the heaviest subject page spends 5,493 and 742. They run no script at all. **Deliberately not budgeted:** `credentials.jsonld` and `coverage.json` are downloads a reader chooses, not page-load cost, and capping them would cap how much of the Commission's table this project may model. | `tests/test_performance.py`, [`site/`](site/) |
 | Accessibility | Applies. The published page is human-facing, so it is in scope. The generated page was reviewed on 2026-08-27 and three defects were found and fixed: table header cells carrying no `scope`, two lists whose CSS-removed markers took their list semantics with them in Safari, and a horizontally scrolling region a keyboard could not reach. `tests/test_accessibility.py` is now the gate, and `make verify` runs it. Every subject page is held to the same nine conditions, and to a breakage control on each, so a new page class cannot arrive outside the gate. **What it does not cover:** it is a check against a named list of nine conditions, not an audit. No assistive technology is driven, no browser lays the page out, and reading order and comprehension are not assessed, so this row is a floor rather than a clean bill. | `tests/test_accessibility.py`. Every one of the nine checks is exercised against a deliberately broken copy of the real page, and a check with no such breakage fails the suite. |
 | Internationalization | Applies: English only today. The source material is the Commission's English-language publications and credential names are quoted verbatim rather than translated. The scope declaration is now written: [docs/I18N.md](docs/I18N.md) splits the page's strings into this project's own words, which a catalog may touch, the Commission's words, which no edition translates because a translated credential name is one no reader could look up and one the leaflet-matching equalities would no longer find, and this project's own words that travel in the artifacts as data, which is the part a catalog has to solve before it can be built. **Still not built:** no catalog and no EN/ES parity check. | [docs/I18N.md](docs/I18N.md). The catalog and the parity gate are tracked in issue #63; a Spanish edition is blocked on a reviewed translation, not on code. |
 | AI Evaluation | N/A: deterministic parsing and CTDL modeling. No model, prompt, retrieval, embedding, or generation runs at build time or is shipped in the output. | Zero runtime dependencies makes the no-model claim mechanically checkable. |

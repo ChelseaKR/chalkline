@@ -1,35 +1,35 @@
 {
   "algorithm": "URDNA2015",
   "context": "https://credreg.net/ctdl/schema/context/json",
-  "triples": 10008,
-  "triples_naming_a_blank_node": 9153,
-  "distinct_subjects": 1775,
+  "triples": 10037,
+  "triples_naming_a_blank_node": 9174,
+  "distinct_subjects": 1780,
   "predicates": {
-    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": 1775,
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": 1780,
     "https://purl.org/ctdl/terms/address": 1,
-    "https://purl.org/ctdl/terms/addressCountry": 134,
+    "https://purl.org/ctdl/terms/addressCountry": 135,
     "https://purl.org/ctdl/terms/addressLocality": 1,
-    "https://purl.org/ctdl/terms/addressRegion": 134,
+    "https://purl.org/ctdl/terms/addressRegion": 135,
     "https://purl.org/ctdl/terms/codedNotation": 1014,
-    "https://purl.org/ctdl/terms/condition": 234,
-    "https://purl.org/ctdl/terms/ctid": 134,
-    "https://purl.org/ctdl/terms/description": 186,
+    "https://purl.org/ctdl/terms/condition": 239,
+    "https://purl.org/ctdl/terms/ctid": 135,
+    "https://purl.org/ctdl/terms/description": 189,
     "https://purl.org/ctdl/terms/framework": 1014,
     "https://purl.org/ctdl/terms/frameworkName": 1014,
-    "https://purl.org/ctdl/terms/identifier": 303,
-    "https://purl.org/ctdl/terms/identifierTypeName": 303,
-    "https://purl.org/ctdl/terms/identifierValueCode": 303,
-    "https://purl.org/ctdl/terms/inLanguage": 133,
-    "https://purl.org/ctdl/terms/mainJurisdiction": 133,
-    "https://purl.org/ctdl/terms/name": 324,
-    "https://purl.org/ctdl/terms/ownedBy": 133,
+    "https://purl.org/ctdl/terms/identifier": 305,
+    "https://purl.org/ctdl/terms/identifierTypeName": 305,
+    "https://purl.org/ctdl/terms/identifierValueCode": 305,
+    "https://purl.org/ctdl/terms/inLanguage": 134,
+    "https://purl.org/ctdl/terms/mainJurisdiction": 134,
+    "https://purl.org/ctdl/terms/name": 326,
+    "https://purl.org/ctdl/terms/ownedBy": 134,
     "https://purl.org/ctdl/terms/postalCode": 1,
-    "https://purl.org/ctdl/terms/regulatedIn": 133,
+    "https://purl.org/ctdl/terms/regulatedIn": 134,
     "https://purl.org/ctdl/terms/renewal": 23,
     "https://purl.org/ctdl/terms/requires": 34,
     "https://purl.org/ctdl/terms/streetAddress": 1,
     "https://purl.org/ctdl/terms/subject": 1014,
-    "https://purl.org/ctdl/terms/subjectWebpage": 191,
+    "https://purl.org/ctdl/terms/subjectWebpage": 192,
     "https://purl.org/ctdl/terms/targetNodeDescription": 324,
     "https://purl.org/ctdl/terms/targetNodeName": 1014
   },
@@ -48,12 +48,12 @@
   },
   "files": {
     "credentials.nq": {
-      "bytes": 1260582,
-      "sha256": "ed7d9086b53732d6f75e436b4ae6f94b76a87cb4db26af20e5726d0a06d31f38"
+      "bytes": 1263383,
+      "sha256": "f5444cae2404260250388873dea34378c0a59d8ea190c3ff63d509c6aaaec1e6"
     },
     "credentials.ttl": {
-      "bytes": 718704,
-      "sha256": "aa7bbc4035095823a8798088e1184bb34398b717c1ffe9f5c813339b645b7a91"
+      "bytes": 719600,
+      "sha256": "6c89c649e4b709b3dbfbf176d7f7bd231f948ebf3ac05d2d23694e5fce4178ef"
     }
   }
 }

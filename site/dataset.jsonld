@@ -77,15 +77,15 @@
       "dcat:mediaType": {
         "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
       },
-      "schema:contentSize": "890362",
-      "dcat:byteSize": 890362,
-      "schema:sha256": "3443d7516822f2e74d7f54445e2846f6150d2bcf9fc8745cde231b650377d5be",
+      "schema:contentSize": "891695",
+      "dcat:byteSize": 891695,
+      "schema:sha256": "ec73c06c2c133a1152fe7682d7d1b48ae28750dee808fb75fb43bbbdc3aeb823",
       "spdx:checksum": {
         "@type": "spdx:Checksum",
         "spdx:algorithm": {
           "@id": "spdx:checksumAlgorithm_sha256"
         },
-        "spdx:checksumValue": "3443d7516822f2e74d7f54445e2846f6150d2bcf9fc8745cde231b650377d5be"
+        "spdx:checksumValue": "ec73c06c2c133a1152fe7682d7d1b48ae28750dee808fb75fb43bbbdc3aeb823"
       }
     },
     {
@@ -104,15 +104,15 @@
       "dcat:mediaType": {
         "@id": "https://www.iana.org/assignments/media-types/application/json"
       },
-      "schema:contentSize": "7256",
-      "dcat:byteSize": 7256,
-      "schema:sha256": "01cb376e776d136a97b838c41f20a03f8a43204967afd20ccc839199567327a1",
+      "schema:contentSize": "7397",
+      "dcat:byteSize": 7397,
+      "schema:sha256": "f39c6f09b05927b9ae703da9864d52e5e7bf9ba2f874b437c66ce0f137625c6d",
       "spdx:checksum": {
         "@type": "spdx:Checksum",
         "spdx:algorithm": {
           "@id": "spdx:checksumAlgorithm_sha256"
         },
-        "spdx:checksumValue": "01cb376e776d136a97b838c41f20a03f8a43204967afd20ccc839199567327a1"
+        "spdx:checksumValue": "f39c6f09b05927b9ae703da9864d52e5e7bf9ba2f874b437c66ce0f137625c6d"
       }
     },
     {

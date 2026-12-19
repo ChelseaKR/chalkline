@@ -380,6 +380,9 @@ def test_the_three_leaflets_issue_36_names_now_read_past_the_aside() -> None:
     assert [s.heading for s in librarian.sections] == [
         "Authorization",
         "Requirements for the Clear Credential",
+        "How to Apply",
+        "Prepared in another state outside California",
+        "National Board",
     ]
 
 
@@ -414,7 +417,7 @@ def test_every_vendored_stop_is_a_heading_the_commission_gave_an_outline_to() ->
         assert leaflet_pages.classify(parsed.stopped_at) != leaflet_pages.UNCLASSIFIED or (
             leaflet_pages._has_sub_headings(blocks, headings[parsed.stopped_at])
         ), f"{code}: reading stopped at {parsed.stopped_at!r}, which has nothing under it"
-    assert (stops, asides) == (6, 14), f"{stops} stops and {asides} set-aside headings"
+    assert (stops, asides) == (6, 16), f"{stops} stops and {asides} set-aside headings"
 
 
 def test_a_stop_with_nothing_classified_behind_it_records_nothing() -> None:
