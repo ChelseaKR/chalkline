@@ -77,15 +77,15 @@
       "dcat:mediaType": {
         "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
       },
-      "schema:contentSize": "891695",
-      "dcat:byteSize": 891695,
-      "schema:sha256": "ec73c06c2c133a1152fe7682d7d1b48ae28750dee808fb75fb43bbbdc3aeb823",
+      "schema:contentSize": "891377",
+      "dcat:byteSize": 891377,
+      "schema:sha256": "e75c3bbd80e927f1214119bd180d5392f33813310ad3fa6d59b03d2f02bbc658",
       "spdx:checksum": {
         "@type": "spdx:Checksum",
         "spdx:algorithm": {
           "@id": "spdx:checksumAlgorithm_sha256"
         },
-        "spdx:checksumValue": "ec73c06c2c133a1152fe7682d7d1b48ae28750dee808fb75fb43bbbdc3aeb823"
+        "spdx:checksumValue": "e75c3bbd80e927f1214119bd180d5392f33813310ad3fa6d59b03d2f02bbc658"
       }
     },
     {

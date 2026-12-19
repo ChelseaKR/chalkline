@@ -27,11 +27,8 @@ All notable changes to this project are documented here. The format follows
     renewed online, and the CL-909 application is now an online one through the employer.
   - Leaflets attached: 22, unchanged. Subject alignments: 1,014, unchanged. Distinct
     subject codes: 323, unchanged.
-  - Every refreshed leaflet page now ends with a "Last Updated" line, and on six
-    `ceterms:renewal` values (the three CL-856 Provisional Internship Permits, the two
-    CL-902 Teaching Permits for Statutory Leave, and CL-909) that line is read as part of
-    the last paragraph. It is published as the Commission's text, which it
-    is, but it is page chrome rather than a term of the credential.
+  - Every refreshed leaflet page now ends with the site's "Last Updated" stamp. See Fixed
+    below: it is not published.
 
   Counts in the README, PROVENANCE.md and docs/MODELING.md, and the figures the tests bind
   to them, were updated to the build's.
@@ -65,6 +62,20 @@ All notable changes to this project are documented here. The format follows
   checked.
 
 ### Fixed
+
+- **The site's "Last Updated" stamp was read as a term of six credentials.** On the
+  2026-12-19 snapshots every leaflet page ends with a paragraph holding only a
+  `<strong>Last Updated:</strong>` label and a `last-modified-timestamp` span, inside the
+  article and ahead of the footer `_body` cuts at. It was read as the last paragraph of
+  the Period of Validity section, so six `ceterms:renewal` values ended with it: the three
+  CL-856 Provisional Internship Permits, the two CL-902 Teaching Permits for Statutory
+  Leave, and CL-909. `_body` now removes that paragraph, matched on its markup rather than
+  its words, so a paragraph that says "last updated" in prose is kept. The six values now
+  end with the Commission's own last line, and nothing else in the graph changed.
+  `tests/test_leaflet_pages.py` checks the six, counts exactly 19 stamps across the
+  vendored leaflets with none surviving `_body`, keeps a prose "last updated" paragraph,
+  and disables the strip as a negative control to show the stamp then comes back. The
+  README's per-authorization page weight moves from 1,855 to 1,853 bytes.
 
 - **A verdict dated in the future could never expire.** The verdict file is a cache keyed
   on age, and `_stale` asked two questions of that age when there are three: inside the

@@ -1,8 +1,8 @@
 {
   "algorithm": "URDNA2015",
   "context": "https://credreg.net/ctdl/schema/context/json",
-  "triples": 10037,
-  "triples_naming_a_blank_node": 9174,
+  "triples": 10031,
+  "triples_naming_a_blank_node": 9168,
   "distinct_subjects": 1780,
   "predicates": {
     "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": 1780,
@@ -11,7 +11,7 @@
     "https://purl.org/ctdl/terms/addressLocality": 1,
     "https://purl.org/ctdl/terms/addressRegion": 135,
     "https://purl.org/ctdl/terms/codedNotation": 1014,
-    "https://purl.org/ctdl/terms/condition": 239,
+    "https://purl.org/ctdl/terms/condition": 233,
     "https://purl.org/ctdl/terms/ctid": 135,
     "https://purl.org/ctdl/terms/description": 189,
     "https://purl.org/ctdl/terms/framework": 1014,
@@ -48,12 +48,12 @@
   },
   "files": {
     "credentials.nq": {
-      "bytes": 1263383,
-      "sha256": "f5444cae2404260250388873dea34378c0a59d8ea190c3ff63d509c6aaaec1e6"
+      "bytes": 1262803,
+      "sha256": "38fb430b600494da2388383f6a95b550d4d9b9460813f6040e32cb049d31138b"
     },
     "credentials.ttl": {
-      "bytes": 719600,
-      "sha256": "6c89c649e4b709b3dbfbf176d7f7bd231f948ebf3ac05d2d23694e5fce4178ef"
+      "bytes": 719282,
+      "sha256": "6e93f202731444e1da385a91942ee5d97dee57911d42e3f900c58f9272106db7"
     }
   }
 }
