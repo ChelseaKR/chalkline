@@ -84,6 +84,9 @@ jobs:
           version: ">=0.11.0"
           python-version: "3.12"
 
+      - name: install managed Python 3.12 before offline lock-check
+        run: uv python install 3.12
+
       - name: make verify (byte-for-byte the local target)
         run: make verify
 
