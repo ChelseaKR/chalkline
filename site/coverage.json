@@ -3,33 +3,33 @@
   "source": {
     "authorization_sort_table": "https://www.ctc.ca.gov/employers/assignment-resources/resources/authorization-sort-table/",
     "retrieved": "2026-08-07",
-    "rows_published": 553
+    "rows_published": 554
   },
   "entities": {
     "ceterms:CredentialOrganization": 1,
-    "ceterms:License": 133,
+    "ceterms:License": 134,
     "ceterms:CredentialAlignmentObject": 1014,
     "ceterms:ConditionProfile": 57
   },
   "authorizations": {
-    "published_in_source": 136,
-    "modeled": 133,
+    "published_in_source": 137,
+    "modeled": 134,
     "excluded": 3,
     "with_subject_codes": 67,
     "with_requirements_or_renewal_terms": 18,
-    "published_as_not_subject_coded": 66,
+    "published_as_not_subject_coded": 67,
     "scope_resolved_by_cross_reference": 8,
     "subject_alignments_from_a_cross_reference": 538
   },
   "license_properties": {
-    "ceterms:ctid": 133,
-    "ceterms:name": 133,
-    "ceterms:description": 53,
-    "ceterms:inLanguage": 133,
-    "ceterms:subjectWebpage": 133,
-    "ceterms:ownedBy": 133,
-    "ceterms:regulatedIn": 133,
-    "ceterms:identifier": 133,
+    "ceterms:ctid": 134,
+    "ceterms:name": 134,
+    "ceterms:description": 55,
+    "ceterms:inLanguage": 134,
+    "ceterms:subjectWebpage": 134,
+    "ceterms:ownedBy": 134,
+    "ceterms:regulatedIn": 134,
+    "ceterms:identifier": 134,
     "ceterms:requires": 18,
     "ceterms:renewal": 12,
     "ceterms:subject": 67
@@ -39,7 +39,7 @@
     "alignments": 1014,
     "codes_with_more_than_one_published_name": 6,
     "alignments_reached_by_cross_reference": 538,
-    "authorizations_published_as_not_subject_coded": 66,
+    "authorizations_published_as_not_subject_coded": 67,
     "pages_published": 325
   },
   "leaflets": {
@@ -49,7 +49,7 @@
     "leaflet_pages_vendored": 19,
     "leaflet_pages_vendored_and_attached_to_nothing": 7,
     "authorizations_with_a_leaflet": 22,
-    "authorizations_without_a_leaflet": 111,
+    "authorizations_without_a_leaflet": 112,
     "matched_by_rule": {
       "document code published in the leaflet's own title": 2,
       "exact title": 12,
@@ -76,11 +76,13 @@
       "Audiology": 3,
       "Commission-Approved Staff Development Agencies:": 1,
       "Education Specialist:": 6,
-      "How to Apply": 2,
+      "How to Apply": 6,
       "Multiple Subject": 1,
       "Multiple Subject:": 4,
+      "National Board": 3,
       "Option 1 – Verification of Examination Scores and Clinical Experience/Supervised Practicum": 6,
       "Option 2 – Verification of California Speech-Language Pathology License": 6,
+      "Prepared in another state outside California": 2,
       "Single Subject": 1,
       "Single Subject:": 4,
       "Special Education": 2
@@ -102,12 +104,13 @@
       "Terms and Definitions": 2,
       "Terms and Definitions:": 3
     },
-    "authorizations_whose_leaflet_set_a_subject_aside": 15,
+    "authorizations_whose_leaflet_set_a_subject_aside": 16,
     "headings_set_aside_as_another_subject": {
       "Bilingual Authorizations": 4,
       "Bilingual Authorizations:": 3,
       "National Board for Professional Teaching Standards Certification": 3,
       "Option 3 – American Speech-Language-Hearing Association (ASHA) Verification of Certification Letter": 6,
+      "Preliminary School Nurse Services Credential": 1,
       "Special Class Authorization": 3,
       "TPSL Authorizations": 2
     }
@@ -115,7 +118,7 @@
   "link_verdicts": {
     "state": "not_checked",
     "note": "No link check has been run. Every Commission URL below is published as filed, and none of them has been requested by this project. That is not the same statement as every link working.",
-    "references_published": 1205,
+    "references_published": 1206,
     "urls_published": 14
   },
   "excluded_by_reason": {

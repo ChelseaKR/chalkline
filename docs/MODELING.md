@@ -14,8 +14,8 @@ Code, Subject, Notes. The page states its own scope: "This table contains creden
 authorizations and subjects that the Commission currently authorizes. This list does not
 include credential authorizations that the Commission no longer issues."
 
-One row is one (authorization, subject) pair. The vendored snapshot holds 553 rows, which
-group into 136 authorizations.
+One row is one (authorization, subject) pair. The vendored snapshot holds 554 rows, which
+group into 137 authorizations.
 
 ## The unit of modeling
 
@@ -45,7 +45,7 @@ and must be renewed periodically." Term status `vs:stable`.
 That is what these documents are. The Commission is a state agency, and every entry in the
 table, including the emergency permits and the child development permits, is state-conferred
 legal authority to serve in a California public school position. The class is uniform across
-all 133 modeled authorizations because the source is uniform in this respect.
+all 134 modeled authorizations because the source is uniform in this respect.
 
 **`ceterms:Certification` was considered and rejected.** Its definition is "Time-limited,
 revocable, renewable credential awarded by an authoritative body for demonstrating the
@@ -81,7 +81,7 @@ quality assurance relationship.
 | Property | Why |
 |---|---|
 | `ceterms:name` | The Authorization Title, verbatim. |
-| `ceterms:description` | The matched leaflet's own prose where there is one, otherwise the sort table's Notes column where every row of the authorization carries the same list. 53 of 133 qualify. Neither source is composed or paraphrased, and where neither says anything the property is absent. |
+| `ceterms:description` | The matched leaflet's own prose where there is one, otherwise the sort table's Notes column where every row of the authorization carries the same list. 55 of 134 qualify. Neither source is composed or paraphrased, and where neither says anything the property is absent. |
 | `ceterms:subjectWebpage` | The matched leaflet where one exists, otherwise the sort table. |
 | `ceterms:ownedBy` | "Agent with an enforceable claim or legal title to the resource." A state licensing body has exactly that over the credentials it confers. `ceterms:offeredBy` ("Agent that offers the resource") would be true too but says less. |
 | `ceterms:regulatedIn` | "Region or political jurisdiction such as a state, province or locale in which the credential ... is regulated." This is precisely the Commission's relationship to these documents. `ceterms:recognizedIn` says something weaker and different (publicly recommended or endorsed), and the broader `ceterms:jurisdiction` would drop the regulatory fact the source establishes. |
@@ -191,14 +191,14 @@ Subject Code column says one of three things and this project reads all three li
 
 1. **A subject code.** Becomes a subject alignment. 59 authorizations directly.
 2. **The literal string `NONE`.** A statement, not a gap: the authorization is not
-   subject-coded. Becomes an absence of subject alignments plus a recorded flag. 66
+   subject-coded. Becomes an absence of subject alignments plus a recorded flag. 67
    authorizations.
 3. **Nothing at all.** The scope lives somewhere this table does not reproduce.
 
 Case 3 splits. Eight of those rows carry a Commission note pointing at another credential's
 rows **in this same table**, and following that pointer is reading the source, not inferring
 past it. All eight resolve, adding 538 subject alignments and taking the modeled count from
-125 to 133.
+126 to 134.
 
 The two published wordings say different things and are handled differently. "Subject Codes
 Same as on X" defers the subject list only, and the deferring row publishes its own

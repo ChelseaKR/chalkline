@@ -12,8 +12,8 @@ to the Credential Registry, in production or in a sandbox.
 
 | Artifact | Source | Retrieved | Bytes | sha256 |
 |---|---|---|---|---|
-| `data/source/authorization-sort-table.html` | <https://www.ctc.ca.gov/employers/assignment-resources/resources/authorization-sort-table/> | 2026-08-07 | 257,373 | `75d6cdde…97eb83e` |
-| `data/source/credential-leaflets.html` | <https://www.ctc.ca.gov/credentials/leaflets/> | 2026-08-07 | 115,673 | `d062aee5…56fefae` |
+| `data/source/authorization-sort-table.html` | <https://www.ctc.ca.gov/employers/assignment-resources/resources/authorization-sort-table/> | 2026-12-19 | 258,359 | `012a762f…f905833` |
+| `data/source/credential-leaflets.html` | <https://www.ctc.ca.gov/credentials/leaflets/> | 2026-12-19 | 117,213 | `69f1f022…4cb8c47` |
 | `src/chalkline/ctdl/ctdl-context.json` | <https://credreg.net/ctdl/schema/context/json> | 2026-08-07 | 29,201 | `ddb6b458…4bf40db5` |
 | `src/chalkline/ctdl/ctdl-schema.json` | <https://credreg.net/ctdl/schema/encoding/json> | 2026-08-07 | 1,052,234 | `a2dd28cb…cc538776` |
 | `data/vocab/schemaorg-current-https.ttl` | <https://schema.org/version/latest/schemaorg-current-https.ttl> (release 30.1) | 2026-09-18 | 1,088,235 | `7f15ca89…91b7ae2f` |
@@ -32,25 +32,25 @@ title, and a page is read only where its own title is one that did.
 
 | Leaflet | Title in the Commission's index | Title on the page itself | Retrieved | Bytes | sha256 |
 |---|---|---|---|---|---|
-| `cl-380` | School Nurse Services Credential | School Nurse Services Credential | 2026-08-07 | 92,774 | `62973ee1…f8dc99` |
-| `cl-501` | Exchange Credential | Exchange Certificated Employee Credential | 2026-08-19 | 87,821 | `f48f4273…2fea30` |
-| `cl-529` | Specialist Instruction Credentials | Specialist Instruction Credentials | 2026-08-19 | 92,964 | `d0bd2c1d…50e7ee` |
-| `cl-537` | Reading and Literacy Leadership Specialist Credential | Reading And Literacy Leadership Specialist Credential | 2026-08-19 | 91,416 | `2e058586…e5f0c3` |
-| `cl-562` | Teacher Librarian Services Credential | Teacher Librarian Services Credential | 2026-08-07 | 92,744 | `e363620f…785e56` |
-| `cl-625` | Resource Specialist Added Authorization | Resource Specialist Added Authorization | 2026-08-07 | 94,052 | `90892ef0…e387db` |
-| `cl-628b` | Bilingual Authorizations | Bilingual Authorizations | 2026-08-19 | 111,123 | `11a8aab3…93617e` |
-| `cl-797` | Child Development Permits | Child Development Permits | 2026-08-19 | 115,619 | `85ceacc4…42c71d` |
-| `cl-812` | Reading and Literacy Added Authorization | Reading and Literacy Added Authorization | 2026-08-07 | 88,048 | `b5d2e33c…204d5e` |
-| `cl-824` | Certificate of Completion of Staff Development | Certificate of Completion of Staff Development | 2026-08-07 | 84,613 | `970801b3…013a6b` |
-| `cl-828` | General Education Limited Assignment Teaching Permit | General Education Multiple and Single Subject Limited Assignment Teaching Permits | 2026-08-19 | 90,562 | `e4ec4d6b…f755e6` |
-| `cl-856` | Provisional Internship Permit | Provisional Internship Permit | 2026-08-07 | 97,856 | `b5d411d2…c78992` |
-| `cl-858` | Short-Term Staff Permit | Short-Term Staff Permit | 2026-08-07 | 96,347 | `53362652…9bcebc` |
-| `cl-879` | Speech-Language Pathology Services Credential | Speech-Language Pathology Services Credential | 2026-08-07 | 119,415 | `a92e6307…b83bca` |
-| `cl-889` | Special Education Limited Assignment Permit | Special Education Limited Assignment Permit | 2026-08-19 | 97,120 | `d2ad5623…d60756` |
-| `cl-893` | American Indian Languages Credential | American Indian Languages-Culture Credential | 2026-08-07 | 86,939 | `ff04bc21…8437e3` |
-| `cl-898` | Mathematics Instructional Leadership Specialist Credential (MILS) and Mathematics Instructional Added Authorization (MIAA) | Mathematics Instructional MILS and MIAA | 2026-08-19 | 90,849 | `5c51b1e6…fd1962` |
-| `cl-902` | The Teaching Permit for Statutory Leave (TPSL) | Teaching Permit for Statutory Leave | 2026-08-19 | 94,943 | `545cc6ea…41d1b0` |
-| `cl-909` | Emergency Specialist Teaching Permit in Early Childhood Education | Emergency Specialist Teaching Permit in Early Childhood Education | 2026-08-07 | 88,526 | `ddbd722e…a9131e` |
+| `cl-380` | School Nurse Services Credential | School Nurse Services Credential | 2026-12-19 | 94,650 | `e566cafa…d8c899` |
+| `cl-501` | Exchange Credential | Exchange Certificated Employee Credential | 2026-12-19 | 88,820 | `5946f410…82e502` |
+| `cl-529` | Specialist Instruction Credentials | Specialist Instruction Credentials | 2026-12-19 | 93,964 | `357bd495…948b8e` |
+| `cl-537` | Reading and Literacy Leadership Specialist Credential | Reading And Literacy Leadership Specialist Credential | 2026-12-19 | 93,205 | `e1b8fd48…a20c2b` |
+| `cl-562` | Teacher Librarian Services Credential | Teacher Librarian Services Credential | 2026-12-19 | 96,451 | `332b3759…e96d88` |
+| `cl-625` | Resource Specialist Added Authorization | Resource Specialist Added Authorization | 2026-12-19 | 95,073 | `465af0f9…49ab8e` |
+| `cl-628b` | Bilingual Authorizations | Bilingual Authorizations | 2026-12-19 | 116,597 | `3ca68800…0ffee8` |
+| `cl-797` | Child Development Permits | Child Development Permits | 2026-12-19 | 118,047 | `0d123e42…2ae4da` |
+| `cl-812` | Reading and Literacy Added Authorization | Reading and Literacy Added Authorization | 2026-12-19 | 91,368 | `2df6d308…59f055` |
+| `cl-824` | Certificate of Completion of Staff Development | Certificate of Completion of Staff Development | 2026-12-19 | 86,152 | `9e9bfc2d…99bd62` |
+| `cl-828` | General Education Limited Assignment Teaching Permit | General Education Multiple and Single Subject Limited Assignment Teaching Permits | 2026-12-19 | 91,643 | `53669f96…af5579` |
+| `cl-856` | Provisional Internship Permit | Provisional Internship Permit | 2026-12-19 | 98,872 | `2c8dca63…7fa405` |
+| `cl-858` | Short-Term Staff Permit | Short-Term Staff Permit | 2026-12-19 | 97,363 | `2a386b02…b0e4e9` |
+| `cl-879` | Speech-Language Pathology Services Credential | Speech-Language Pathology Services Credential | 2026-12-19 | 126,767 | `d6aa59f2…0a3682` |
+| `cl-889` | Special Education Limited Assignment Permit | Special Education Limited Assignment Permit | 2026-12-19 | 98,036 | `275549c3…8ea1e0` |
+| `cl-893` | American Indian Languages Credential | American Indian Languages-Culture Credential | 2026-12-19 | 87,962 | `25e3b67a…1b0c5e` |
+| `cl-898` | Mathematics Instructional Leadership Specialist Credential (MILS) and Mathematics Instructional Added Authorization (MIAA) | Mathematics Instructional MILS and MIAA | 2026-12-19 | 91,848 | `8adf0bba…c9b907` |
+| `cl-902` | The Teaching Permit for Statutory Leave (TPSL) | Teaching Permit for Statutory Leave | 2026-12-19 | 95,945 | `23a56759…9160d1` |
+| `cl-909` | Emergency Specialist Teaching Permit in Early Childhood Education | Emergency Specialist Teaching Permit in Early Childhood Education | 2026-12-19 | 89,520 | `252b4f23…1e9748` |
 
 Twelve of the nineteen are attached to an authorization. The other seven were retrieved and
 are attached to nothing, and they are kept deliberately. Each was fetched because the
@@ -149,16 +149,16 @@ Recomputed from the emitted graph at build time and written to `site/coverage.js
 
 | Figure | Count |
 |---|---|
-| Rows published in the sort table | 553 |
-| Authorizations in those rows | 136 |
-| Modeled as `ceterms:License` | 133 |
+| Rows published in the sort table | 554 |
+| Authorizations in those rows | 137 |
+| Modeled as `ceterms:License` | 134 |
 | Excluded, with reasons below | 3 |
 | `ceterms:CredentialAlignmentObject` subject alignments emitted | 1,014 |
 | Of those, supplied by following a published cross-reference | 538 |
 | Authorizations whose scope was resolved by cross-reference | 8 |
 | Authorizations with subject codes | 67 |
-| Authorizations the Commission publishes as `NONE` (not subject-coded) | 66 |
-| Authorizations carrying `ceterms:description` | 53 |
+| Authorizations the Commission publishes as `NONE` (not subject-coded) | 67 |
+| Authorizations carrying `ceterms:description` | 55 |
 | Of those, described in a Commission leaflet | 18 |
 | Authorizations carrying `ceterms:requires` | 18 |
 | Authorizations carrying `ceterms:renewal` | 12 |
@@ -171,7 +171,7 @@ Recomputed from the emitted graph at build time and written to `site/coverage.js
 | Of those, retrieved and attached to nothing | 7 |
 | Leaflets in the Commission's index | 81 |
 | Index rows redirecting a retired document code | 8 |
-| CTIDs in the ledger (133 licenses plus the Commission) | 134 |
+| CTIDs in the ledger (134 licenses plus the Commission) | 135 |
 
 ## Following the Commission's cross-references
 
@@ -246,8 +246,8 @@ None of the eight fell into any of those, and `tests/test_model.py` exercises ea
 | `ceterms:occupationType` | The sort table publishes no occupation codes. Aligning a teaching credential to an SOC occupation would be this project's judgment, not the Commission's statement. |
 | `ceterms:audienceLevelType` | Grade ranges appear as prose in the Notes column. Mapping that prose onto CTDL's audience level concept scheme would be an interpretation the Commission has not published. The prose is carried verbatim on the subject alignment instead. |
 | Competency framework | The sort table publishes subject names, not competency statements, and `ceterms:targetCompetency` is not in the domain of `ceterms:License`. See [docs/MODELING.md](docs/MODELING.md). |
-| `ceterms:description` on 80 of 133 licenses | No leaflet is matched to them and the Commission published no Notes that apply to the whole authorization. Absence, not a placeholder. |
-| `ceterms:requires` on 115 of 133, `ceterms:renewal` on 121 | The leaflet those licenses would need either was not matched, was not read, or states its requirements under headings this project does not classify. Counted, not hidden. |
+| `ceterms:description` on 79 of 134 licenses | No leaflet is matched to them and the Commission published no Notes that apply to the whole authorization. Absence, not a placeholder. |
+| `ceterms:requires` on 116 of 134, `ceterms:renewal` on 122 | The leaflet those licenses would need either was not matched, was not read, or states its requirements under headings this project does not classify. Counted, not hidden. |
 | `ceterms:renewalFrequency` | The leaflets state validity in prose ("issued for five calendar years"). Turning that into a `schema:Duration` would be this project parsing a sentence into a datatype the Commission never wrote. The sentence rides `ceterms:renewal` verbatim instead. |
 | `ceterms:codedNotation` | Not in the domain of `ceterms:License`. The codes ride `ceterms:identifier` instead. |
 
@@ -289,7 +289,7 @@ for Statutory Leave", which is exactly rule 2's base for the two modeled TPSL
 authorizations. Reading the second title is not a loosening of the rule; it is the same
 equality applied to the other name the Commission published.
 
-22 of 133 authorizations match a leaflet; 111 do not. That ceiling is low, and it is low
+22 of 134 authorizations match a leaflet; 112 do not. That ceiling is low, and it is low
 because the Commission's leaflet titles and its sort-table authorization titles are written
 independently and mostly do not agree. The remaining near misses are named in **Sources**
 above, together with what each leaflet's own page calls itself, because that second title is
@@ -474,7 +474,7 @@ published, under the three rules above. No prefix matching, no keyword overlap, 
 from a document code to a leaflet number, no similarity score. Rule 3 reads a document code
 out of a leaflet title and compares it to the sort table's own Document Title cell; it does
 not reason from `CL-898` to anything, and it does not reason from a code to a name. That
-matches 22 of 133 authorizations. The other 111 link to the sort table, which is the page
+matches 22 of 134 authorizations. The other 112 link to the sort table, which is the page
 that does describe them.
 
 **Note joining.** The Notes column is a bulleted list, and a leaflet section is a run of

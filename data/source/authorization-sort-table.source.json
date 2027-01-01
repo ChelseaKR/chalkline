@@ -2,12 +2,12 @@
   "file": "authorization-sort-table.html",
   "requested_url": "https://www.ctc.ca.gov/credentials/assignment-resources/authorization-sort-table",
   "final_url": "https://www.ctc.ca.gov/employers/assignment-resources/resources/authorization-sort-table/",
-  "retrieved": "2026-08-07",
+  "retrieved": "2026-12-19",
   "http_status": 200,
-  "bytes": 257373,
-  "sha256": "75d6cdde70f155ace692f86ae092daca6cd8955d998d625f7235aaf9897eb83e",
+  "bytes": 258359,
+  "sha256": "012a762f5e9ce9abff5897709e3e71ae5949f2280a0af7e76954b6e64f905833",
   "publisher": "California Commission on Teacher Credentialing",
-  "access": "Public web page, retrieved with a single unauthenticated GET. https://www.ctc.ca.gov/robots.txt disallows only /wp-admin/; this path is permitted. No bot protection was encountered and none was circumvented.",
+  "access": "Public web page, retrieved 2026-12-19 with a single unauthenticated GET and a generic User-Agent, with requests spaced eleven seconds apart. https://www.ctc.ca.gov/robots.txt disallows /wp-admin/ and /wp-content/uploads/sites/363/wpforms/ and asks for a ten-second crawl delay; this path is permitted. No bot protection was encountered and none was circumvented.",
   "scope_statement_published_on_page": "This table contains credential authorizations and subjects that the Commission currently authorizes. This list does not include credential authorizations that the Commission no longer issues.",
   "purpose": "The page exactly as served, so the parser is exercised against the real artifact and the sha256 above is the hash of what CTC published rather than of a reshaped copy."
 }

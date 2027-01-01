@@ -94,6 +94,18 @@ _ARTICLE_RE: Final = re.compile(r"<article[^>]*>.*?</article>", re.DOTALL)
 _FOOTER_SECTION_RE: Final = re.compile(
     r'<div class="[^"]*et_pb_with_border[^"]*et_pb_section[^"]*"\s*>'
 )
+_LAST_UPDATED_RE: Final = re.compile(
+    r"<p[^>]*>\s*<strong>\s*Last Updated:\s*</strong>\s*"
+    r'<span class="last-modified-timestamp">[^<]*</span>\s*</p>'
+)
+"""The site's "Last Updated" stamp, which the CMS began appending to every leaflet page.
+
+It sits inside the article, before the footer :func:`_body` cuts at, so without this it was
+read as the last paragraph of whatever section came last (on the 2026-12-19 snapshots, six
+renewal statements). It is matched on its markup, the label in ``<strong>`` followed by the
+timestamp ``<span>`` and nothing else in the paragraph, never on the words: a paragraph the
+Commission wrote that happens to say "last updated" is kept.
+"""
 _TITLE_RE: Final = re.compile(r'<h1[^>]*class="[^"]*entry-title[^"]*"[^>]*>(.*?)</h1>', re.DOTALL)
 _BLOCK_RE: Final = re.compile(
     r"<(?P<h>h[2-6])[^>]*>(?P<heading>.*?)</(?P=h)>|<p[^>]*>(?P<para>.*?)</p>|<li[^>]*>(?P<item>.*?)</li>",
@@ -327,7 +339,7 @@ def _has_sub_headings(blocks: list[_Block], index: int) -> bool:
 
 
 def _body(markup: str) -> str:
-    """The Commission's own content of a leaflet page, footer chrome removed.
+    """The Commission's own content of a leaflet page, without footer chrome or the stamp.
 
     Raises rather than guessing when the page is not the shape this parser was written
     against: a redesigned page should stop the build, not quietly yield a shorter leaflet.
@@ -344,7 +356,7 @@ def _body(markup: str) -> str:
             "no footer section found on the leaflet page; the parser cannot tell where the "
             "Commission's content ends and the site's chrome begins"
         )
-    return article[: footer.start()]
+    return _LAST_UPDATED_RE.sub("", article[: footer.start()])
 
 
 def parse(markup: str, code: str) -> LeafletPage:

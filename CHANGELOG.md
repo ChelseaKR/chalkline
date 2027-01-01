@@ -6,6 +6,36 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **Source refresh, 2026-12-19.** The Authorization Sort Table, the leaflet index and the
+  nineteen vendored leaflet pages were retrieved again on 2026-12-19; every one of the 21
+  files had changed since its last retrieval (2026-08-07 or 2026-08-19). The CTDL schema and
+  context were not refreshed: credreg.net now answers automated requests with a bot
+  challenge, so the 2026-08-07 copies stay vendored. What moved in the graph:
+  - Sort table rows: 553 to 554. Authorizations in those rows: 136 to 137. Modeled: 133 to
+    134. Excluded: 3, unchanged. Not subject-coded: 66 to 67.
+  - One new authorization, "Adapted Physical Education Specialist Credential" (document
+    title `Varies`, code `APEA`), with one newly minted CTID in `data/ctid-ledger.json`.
+    The existing "Adapted Physical Education Added Authorization" (`SA7`, `APEA`) now
+    carries the Notes text `Previously titled "Added Authorization"`.
+  - `ceterms:description`: 53 to 55 licenses (the two rows above).
+  - Leaflet prose changed for four existing licenses (CL-380 School Nurse Services, the two
+    CL-562 Teacher Librarian Services licenses, CL-909 Emergency Specialist Teaching Permit
+    in Early Childhood Education): application steps moved under new "How to Apply"
+    headings this project does not classify, the clear School Nurse credential is now
+    renewed online, and the CL-909 application is now an online one through the employer.
+  - Leaflets attached: 22, unchanged. Subject alignments: 1,014, unchanged. Distinct
+    subject codes: 323, unchanged.
+  - Every refreshed leaflet page now ends with the site's "Last Updated" stamp. See Fixed
+    below: it is not published.
+
+  Counts in the README, PROVENANCE.md and docs/MODELING.md, and the figures the tests bind
+  to them, were updated to the build's.
+- **filelock 3.32.2 to 4.7.0 and msgpack 1.2.1 to 1.2.4 in `uv.lock`.** `make audit` failed
+  on published advisories against both (filelock: CVE-2026-112907 and others, fixed in
+  4.3.0; msgpack: CVE-2026-114613, fixed in 1.2.3). Both are development dependencies.
+
 ### Added
 
 - **Google Analytics 4 on the published pages, and a privacy page.** Owner decision
@@ -32,6 +62,20 @@ All notable changes to this project are documented here. The format follows
   checked.
 
 ### Fixed
+
+- **The site's "Last Updated" stamp was read as a term of six credentials.** On the
+  2026-12-19 snapshots every leaflet page ends with a paragraph holding only a
+  `<strong>Last Updated:</strong>` label and a `last-modified-timestamp` span, inside the
+  article and ahead of the footer `_body` cuts at. It was read as the last paragraph of
+  the Period of Validity section, so six `ceterms:renewal` values ended with it: the three
+  CL-856 Provisional Internship Permits, the two CL-902 Teaching Permits for Statutory
+  Leave, and CL-909. `_body` now removes that paragraph, matched on its markup rather than
+  its words, so a paragraph that says "last updated" in prose is kept. The six values now
+  end with the Commission's own last line, and nothing else in the graph changed.
+  `tests/test_leaflet_pages.py` checks the six, counts exactly 19 stamps across the
+  vendored leaflets with none surviving `_body`, keeps a prose "last updated" paragraph,
+  and disables the strip as a negative control to show the stamp then comes back. The
+  README's per-authorization page weight moves from 1,855 to 1,853 bytes.
 
 - **A verdict dated in the future could never expire.** The verdict file is a cache keyed
   on age, and `_stale` asked two questions of that age when there are three: inside the

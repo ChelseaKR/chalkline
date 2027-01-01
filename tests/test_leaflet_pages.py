@@ -380,6 +380,9 @@ def test_the_three_leaflets_issue_36_names_now_read_past_the_aside() -> None:
     assert [s.heading for s in librarian.sections] == [
         "Authorization",
         "Requirements for the Clear Credential",
+        "How to Apply",
+        "Prepared in another state outside California",
+        "National Board",
     ]
 
 
@@ -414,7 +417,7 @@ def test_every_vendored_stop_is_a_heading_the_commission_gave_an_outline_to() ->
         assert leaflet_pages.classify(parsed.stopped_at) != leaflet_pages.UNCLASSIFIED or (
             leaflet_pages._has_sub_headings(blocks, headings[parsed.stopped_at])
         ), f"{code}: reading stopped at {parsed.stopped_at!r}, which has nothing under it"
-    assert (stops, asides) == (6, 14), f"{stops} stops and {asides} set-aside headings"
+    assert (stops, asides) == (6, 16), f"{stops} stops and {asides} set-aside headings"
 
 
 def test_a_stop_with_nothing_classified_behind_it_records_nothing() -> None:
@@ -479,3 +482,72 @@ def test_the_vendored_leaflets_stop_before_content_this_project_classifies() -> 
         "CL-879's four 'Requirements for ...' headings are read now; only the definitions "
         "list behind its upgrade section is left, and that section has an outline of its own"
     )
+
+
+STAMP = (
+    '<div class="et_pb_text_inner"><p><strong>Last Updated:</strong> '
+    '<span class="last-modified-timestamp">Oct 1, 2026 @ 1:50 pm</span></p></div>'
+)
+"""The site's "Last Updated" stamp, copied from the 2026-12-19 snapshot of CL-856."""
+
+STAMPED = {
+    # The six renewal values the stamp was read into on the 2026-12-19 snapshots, by the
+    # leaflet that supplies them and the text that really is their last paragraph.
+    "cl-856": "Reference: Title 5, California Code of Regulations, Section 80021.1 CL-856 July 2022",
+    "cl-902": "CL-902 May 2021",
+    "cl-909": "California Education Code, Section 44300(J)",
+}
+
+
+def _stamped_renewal_page() -> str:
+    return page(
+        "A Permit (CL-1)",
+        "<h2>Renewal</h2>"
+        "<p>The form was last updated by the Commission in 2025 and must be used.</p>"
+        "<p>Reference: Title 5.</p>" + STAMP,
+    )
+
+
+def test_the_last_updated_stamp_is_not_read_as_a_paragraph() -> None:
+    parsed = leaflet_pages.parse(_stamped_renewal_page(), "cl-1")
+    assert [s.kind for s in parsed.sections] == [leaflet_pages.RENEWAL]
+    assert parsed.sections[0].blocks == (
+        "The form was last updated by the Commission in 2025 and must be used.",
+        "Reference: Title 5.",
+    ), "the stamp is dropped and a paragraph that says 'last updated' in prose is kept"
+
+
+def test_without_the_strip_the_stamp_is_read_as_a_paragraph(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The negative control: disable the strip and the defect it exists for comes back."""
+    import re
+
+    monkeypatch.setattr(leaflet_pages, "_LAST_UPDATED_RE", re.compile(r"(?!x)x"))
+    parsed = leaflet_pages.parse(_stamped_renewal_page(), "cl-1")
+    assert parsed.sections[0].blocks[-1] == "Last Updated: Oct 1, 2026 @ 1:50 pm"
+
+
+def test_every_vendored_leaflet_carries_exactly_one_stamp_and_none_survives() -> None:
+    """Counted, so a strip that silently matched nothing could not pass."""
+    stamps = [
+        len(leaflet_pages._LAST_UPDATED_RE.findall(_snapshot(c))) for c in leaflet_pages.available()
+    ]
+    assert stamps == [1] * 19
+    for code in leaflet_pages.available():
+        assert "Last Updated:" not in leaflet_pages._body(_snapshot(code)), code
+
+
+@pytest.mark.parametrize(("code", "last"), sorted(STAMPED.items()))
+def test_the_six_stamped_renewal_values_end_with_the_commissions_own_text(
+    code: str, last: str
+) -> None:
+    parsed = leaflet_pages.load(code)
+    blocks = [b for s in parsed.sections for b in s.blocks]
+    assert not any("Last Updated" in b for b in blocks), code
+    # The Period of Validity section is what ceterms:renewal carries last, and it is where
+    # the stamp landed: the last section on each page.
+    validity = [s for s in parsed.sections if s.kind == leaflet_pages.VALIDITY]
+    assert validity, f"{code} publishes no period of validity to check"
+    assert parsed.sections[-1] is validity[-1]
+    assert validity[-1].blocks[-1] == last

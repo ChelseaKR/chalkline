@@ -138,7 +138,7 @@ def figures(statement: dict[str, Any]) -> dict[str, int]:
         "Index rows redirecting a retired document code": leaflets[
             "index_rows_redirecting_a_retired_document_code"
         ],
-        "CTIDs in the ledger (133 licenses plus the Commission)": len(ctid_module.load_ledger()),
+        "CTIDs in the ledger (134 licenses plus the Commission)": len(ctid_module.load_ledger()),
     }
 
 
@@ -547,9 +547,9 @@ def test_no_figure_in_the_prose_goes_unchecked(statement: dict[str, Any], findin
 @pytest.mark.parametrize(
     ("original", "doctored"),
     [
-        ("133 authorizations are modeled", "134 authorizations are modeled"),
+        ("134 authorizations are modeled", "135 authorizations are modeled"),
         ("Ten leaflet pages were read", "Nine leaflet pages were read"),
-        ("all 134 entities", "all 135 entities"),
+        ("all 135 entities", "all 136 entities"),
         ("added 538 subject alignments", "added 539 subject alignments"),
     ],
 )
@@ -742,17 +742,17 @@ def test_no_figure_stated_against_a_total_goes_unchecked() -> None:
 @pytest.mark.parametrize(
     ("name", "original", "doctored"),
     [
-        ("docs/MODELING.md", "53 of 133 qualify", "51 of 133 qualify"),
+        ("docs/MODELING.md", "55 of 134 qualify", "53 of 134 qualify"),
         (
             "PROVENANCE.md",
-            "`ceterms:description` on 80 of 133 licenses",
-            "`ceterms:description` on 82 of 133 licenses",
+            "`ceterms:description` on 79 of 134 licenses",
+            "`ceterms:description` on 81 of 134 licenses",
         ),
-        ("PROVENANCE.md", "`ceterms:renewal` on 121", "`ceterms:renewal` on 119"),
+        ("PROVENANCE.md", "`ceterms:renewal` on 122", "`ceterms:renewal` on 120"),
         (
             "PROVENANCE.md",
-            "22 of 133 authorizations match a leaflet",
-            "23 of 133 authorizations match a leaflet",
+            "22 of 134 authorizations match a leaflet",
+            "23 of 134 authorizations match a leaflet",
         ),
     ],
 )
